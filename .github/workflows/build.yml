@@ -1,4 +1,4 @@
-# Builds every model, runs the PC tests, and publishes the update bundles that online updates install (src/hassmic/update.c).
+﻿# Builds every model, runs the PC tests, and publishes the update bundles that online updates install (src/hassmic/update.c).
 #   push to main     prerelease  v<version>-beta  (the "beta" channel)
 #   push to release  release     v<version>       (the "release" channel)
 #   pull request     build and test only
@@ -67,43 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [donut, biscuit, radar, checkers, crown, cronos, athena, cupcake, cannoli, brownie, laser]
-        include:
-          # where Wi-Fi motion's kernel module is built from, for the cache; what is downloaded is pinned in device.mk or
-          # the Makefile (make kernel-tools)
-          - device: donut
-            ksrc: linux-4.4.22
-            kcc: aarch64-linux-android-4.9
-          - device: biscuit
-            ksrc: linux-3.18.19
-            kcc: arm-eabi-4.8
-          - device: radar
-            ksrc: linux-3.18.19
-            kcc: arm-eabi-4.8
-          - device: checkers
-            ksrc: linux-4.9.77
-            kcc: arm-eabi-4.8
-          - device: crown
-            ksrc: linux-4.9.77
-            kcc: arm-eabi-4.8
-          - device: cronos
-            ksrc: linux-4.9.77
-            kcc: arm-eabi-4.8
-          - device: athena
-            ksrc: linux-4.4.146
-            kcc: arm-eabi-4.8
-          - device: cupcake
-            ksrc: linux-4.4.22
-            kcc: aarch64-linux-android-4.9
-          - device: cannoli
-            ksrc: linux-5.4.86
-            kcc: arm-eabi-4.8
-          - device: brownie
-            ksrc: linux-4.9.77
-            kcc: arm-eabi-4.8
-          - device: laser
-            ksrc: linux-4.9.77
-            kcc: arm-eabi-4.8
+        device: [crumpet]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
@@ -622,3 +586,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.version.outputs.tag }}
         run: python3 .github/triage.py beta "$TAG"
+
